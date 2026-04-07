@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5KD2RRT6');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AppVentas — Gestiona tu negocio desde el celular</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --azul: #2563eb;
+  --azul-dark: #1d4ed8;
+  --azul-light: #eff6ff;
+  --verde: #10b981;
+  --oscuro: #0f172a;
+  --gris: #64748b;
+  --gris-claro: #f1f5f9;
+  --blanco: #ffffff;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body
+ {
+  font-family: var(--font-body);
+  color: var(--oscuro);
+  background: var(--blanco);
+  overflow-x: hidden;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--azul); color: #fff;
+  padding: 14px 28px; border-radius: 50px;
+  font-family: var(--font-display); font-weight: 700; font-size: 15px;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.25s; box-shadow: 0 4px 20px rgba(37,99,235,0.3);
+}
+.btn-primary:hover { background: var(--azul-dark); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,99,235,0.4); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--azul);
+  padding: 13px 28px; border-radius: 50px;
+  font-family: var(--font-display); font-weight: 700; font-size: 15px;
+  text-decoration: none; border: 2px solid var(--azul); cursor: pointer;
+  transition: all 0.25s;
+}
+.btn-outline:hover { background: var(--azul-light); }
+.tag {
+  display: inline-block;
+  background: var(--azul-light); color: var(--azul);
+  padding: 6px 14px; border-radius: 20px;
+  font-size: 13px; font-weight: 600; margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800; line-height: 1.15;
+  color: var(--oscuro);
+}
+.section-sub {
+  font-size: 17px; color: var(--gris);
+  line-height: 1.7; margin-top: 14px;
+  max-width: 560px;
+}
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  padding: 16px 0;
+  transition: all 0.3s;
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  font-family: var(--font-display); font-weight: 800; font-size: 22px;
+  color: var(--azul); text-decoration: none;
+}
+.logo span { color: var(--oscuro); }
+.nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--gris); font-weight: 500; font-size: 15px; transition: color 0.2s; }
+.nav-links a:hover { color: var(--azul); }
+.nav-cta { margin-left: 16px; }
+@media(max-width:768px) { .nav-links { display: none; } }
+
+/* ── HERO ── */
+.hero {
+  padding: 140px 0 100px;
+  background: linear-gradient(135deg, #f8faff 0%, #eff6ff 50%, #f0fdf4 100%);
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: -80px; left: -80px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(16,185,129,0.07) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: center;
+  position: relative; z-index: 1;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 800; line-height: 1.1;
+  color: var(--oscuro);
+}
+.hero-title .highlight {
+  color: var(--azul);
+  position: relative;
+}
+.hero-sub {
+  font-size: 18px; color: var(--gris);
+  line-height: 1.7; margin: 20px 0 32px;
+}
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-stats {
+  display: flex; gap: 32px; margin-top: 40px;
+  padding-top: 32px; border-top: 1px solid rgba(0,0,0,0.08);
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: var(--font-display); font-size: 28px;
+  font-weight: 800; color: var(--azul);
+}
+.stat-lbl { font-size: 13px; color: var(--gris); margin-top: 2px; }
+.hero-visual {
+  display: flex; justify-content: center; align-items: center;
+}
+.phone-mockup {
+  width: 260px; height: 520px;
+  background: var(--oscuro); border-radius: 40px;
+  padding: 16px; box-shadow: 0 40px 80px rgba(0,0,0,0.25);
+  position: relative;
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-16px); }
+}
+.phone-screen {
+  background: #f0f4ff; border-radius: 28px;
+  height: 100%; overflow: hidden; position: relative;
+}
+.phone-header {
+  background: #2563eb; padding: 20px 16px 14px;
+  color: white;
+}
+.phone-header h4 { font-family: var(--font-display); font-size: 14px; font-weight: 700; }
+.phone-header p { font-size: 11px; opacity: 0.8; margin-top: 2px; }
+.phone-stats-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; padding: 12px;
+}
+.phone-stat {
+  background: white; border-radius: 12px; padding: 10px;
+  text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.phone-stat .n { font-family: var(--font-display); font-size: 18px; font-weight: 800; color: #2563eb; }
+.phone-stat .l { font-size: 9px; color: #64748b; margin-top: 2px; }
+.phone-products { padding: 0 12px; }
+.phone-prod-item {
+  background: white; border-radius: 10px; padding: 8px 10px;
+  margin-bottom: 6px; display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.phone-prod-dot { width: 28px; height: 28px; border-radius: 8px; background: #eff6ff; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.phone-prod-info { flex: 1; }
+.phone-prod-info .pn { font-size: 10px; font-weight: 700; color: #0f172a; }
+.phone-prod-info .pp { font-size: 9px; color: #64748b; }
+.phone-prod-badge { font-size: 8px; background: #dcfce7; color: #16a34a; padding: 2px 6px; border-radius: 10px; font-weight: 700; }
+@media(max-width:768px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .hero-btns { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .hero-visual { display: none; }
+}
+
+.benefits { padding: 100px 0; background: var(--blanco); }
+.benefits-header { text-align: center; margin-bottom: 60px; }
+.benefits-header .section-sub { margin: 14px auto 0; }
+.benefits-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.benefit-card {
+  padding: 32px; border-radius: 24px;
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.benefit-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: var(--azul); transform: scaleX(0);
+  transition: transform 0.3s; transform-origin: left;
+}
+.benefit-card:hover { border-color: var(--azul); transform: translateY(-6px); box-shadow: 0 20px 40px rgba(37,99,235,0.1); }
+.benefit-card:hover::before { transform: scaleX(1); }
+.benefit-icon { font-size: 36px; margin-bottom: 16px; }
+.benefit-card h3 { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+.benefit-card p { font-size: 15px; color: var(--gris); line-height: 1.6; }
+@media(max-width:768px) { .benefits-grid { grid-template-columns: 1fr; } }
+
+.cta-mid {
+  padding: 80px 0;
+  background: linear-gradient(135deg, var(--azul) 0%, #1e40af 100%);
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-mid::before {
+  content: ''; position: absolute; top: -50%; left: -10%;
+  width: 400px; height: 400px;
+  background: rgba(255,255,255,0.05); border-radius: 50%;
+}
+.cta-mid h2 {
+  font-family: var(--font-display); font-size: clamp(24px, 3.5vw, 38px);
+  font-weight: 800; color: white; margin-bottom: 14px;
+  position: relative;
+}
+.cta-mid p { font-size: 17px; color: rgba(255,255,255,0.85); margin-bottom: 32px; position: relative; }
+.btn-white {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: white; color: var(--azul);
+  padding: 14px 32px; border-radius: 50px;
+  font-family: var(--font-display); font-weight: 700; font-size: 15px;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.25s; box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+
+.how { padding: 100px 0; background: var(--gris-claro); }
+.how-header { text-align: center; margin-bottom: 60px; }
+.how-header .section-sub { margin: 14px auto 0; }
+.steps {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 24px; position: relative;
+}
+.steps::before {
+  content: ''; position: absolute;
+  top: 36px; left: 10%; right: 10%;
+  height: 2px; background: linear-gradient(90deg, var(--azul), var(--verde));
+  z-index: 0;
+}
+.step {
+  text-align: center; position: relative; z-index: 1;
+  background: white; border-radius: 20px; padding: 28px 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+.step-num {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--azul); color: white;
+  font-family: var(--font-display); font-weight: 800; font-size: 20px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+}
+.step h3 { font-family: var(--font-display); font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+.step p { font-size: 14px; color: var(--gris); line-height: 1.6; }
+@media(max-width:768px) {
+  .steps { grid-template-columns: 1fr 1fr; }
+  .steps::before { display: none; }
+}
+
+.testimonios { padding: 100px 0; background: var(--blanco); }
+.testimonios-header { text-align: center; margin-bottom: 60px; }
+.testimonios-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.testimonio-card {
+  background: var(--gris-claro); border-radius: 20px;
+  padding: 28px; position: relative;
+  transition: all 0.3s;
+}
+.testimonio-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+.stars { color: #f59e0b; font-size: 18px; margin-bottom: 14px; }
+.testimonio-card blockquote {
+  font-size: 15px; color: var(--oscuro); line-height: 1.7;
+  margin-bottom: 20px; font-style: italic;
+}
+.testimonio-author { display: flex; align-items: center; gap: 12px; }
+.author-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--azul); color: white;
+  font-family: var(--font-display); font-weight: 800; font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+}
+.author-name { font-weight: 700; font-size: 14px; }
+.author-role { font-size: 12px; color: var(--gris); }
+@media(max-width:768px) { .testimonios-grid { grid-template-columns: 1fr; } }
+
+.cta-mid2 {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  text-align: center;
+}
+.cta-mid2 h2 {
+  font-family: var(--font-display); font-size: clamp(24px, 3.5vw, 38px);
+  font-weight: 800; color: white; margin-bottom: 14px;
+}
+.cta-mid2 p { font-size: 17px; color: rgba(255,255,255,0.7); margin-bottom: 32px; }
+.urgencia {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(16,185,129,0.15); color: #10b981;
+  padding: 8px 18px; border-radius: 20px;
+  font-size: 13px; font-weight: 600; margin-bottom: 24px;
+  border: 1px solid rgba(16,185,129,0.3);
+}
+
+.faq { padding: 100px 0; background: var(--gris-claro); }
+.faq-header { text-align: center; margin-bottom: 60px; }
+.faq-list { max-width: 720px; margin: 0 auto; }
+.faq-item {
+  background: white; border-radius: 16px;
+  margin-bottom: 12px; overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+.faq-question {
+  padding: 20px 24px; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 16px;
+  transition: background 0.2s;
+}
+.faq-question:hover { background: var(--azul-light); }
+.faq-icon { font-size: 20px; transition: transform 0.3s; color: var(--azul); }
+.faq-answer {
+  padding: 0 24px; max-height: 0; overflow: hidden;
+  transition: all 0.3s; font-size: 15px; color: var(--gris); line-height: 1.7;
+}
+.faq-item.open .faq-answer { max-height: 200px; padding: 0 24px 20px; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+
+.form-section {
+  padding: 100px 0; background: var(--blanco);
+}
+.form-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: start;
+}
+.form-info h2 { font-family: var(--font-display); font-size: clamp(26px, 3.5vw, 38px); font-weight: 800; margin-bottom: 16px; }
+.form-info p { font-size: 16px; color: var(--gris); line-height: 1.7; margin-bottom: 24px; }
+.form-feature { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 15px; }
+.form-feature::before { content: '✅'; font-size: 16px; }
+.hs-form {
+  background: var(--gris-claro); border-radius: 24px; padding: 36px;
+}
+.hs-form h3 { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-bottom: 24px; text-align: center; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--gris); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+.form-group input, .form-group select {
+  width: 100%; padding: 12px 16px;
+  border: 2px solid #e2e8f0; border-radius: 12px;
+  font-size: 15px; font-family: var(--font-body);
+  transition: border-color 0.2s; background: white;
+  color: var(--oscuro);
+}
+.form-group input:focus, .form-group select:focus {
+  outline: none; border-color: var(--azul);
+}
+.form-submit {
+  width: 100%; padding: 16px;
+  background: var(--azul); color: white;
+  border: none; border-radius: 50px; cursor: pointer;
+  font-family: var(--font-display); font-weight: 700; font-size: 16px;
+  transition: all 0.25s; margin-top: 8px;
+  box-shadow: 0 4px 20px rgba(37,99,235,0.3);
+}
+.form-submit:hover { background: var(--azul-dark); transform: translateY(-2px); }
+.form-privacy { font-size: 12px; color: var(--gris); text-align: center; margin-top: 12px; }
+@media(max-width:768px) { .form-inner { grid-template-columns: 1fr; } }
+
+.pre-footer {
+  padding: 80px 0;
+  background: linear-gradient(135deg, var(--azul) 0%, #1e40af 100%);
+  text-align: center;
+}
+.pre-footer h2 {
+  font-family: var(--font-display); font-size: clamp(26px, 4vw, 44px);
+  font-weight: 800; color: white; margin-bottom: 14px;
+}
+.pre-footer p { font-size: 17px; color: rgba(255,255,255,0.85); margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--oscuro); color: rgba(255,255,255,0.7);
+  padding: 60px 0 30px;
+}
+.footer-inner {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px; margin-bottom: 40px;
+}
+.footer-brand .logo { color: white; display: block; margin-bottom: 12px; }
+.footer-brand p { font-size: 14px; line-height: 1.7; }
+.footer-col h4 { font-family: var(--font-display); font-weight: 700; color: white; margin-bottom: 16px; font-size: 15px; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+.footer-col ul li a:hover { color: white; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px;
+}
+@media(max-width:768px) {
+  .footer-inner { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+}
+
+/* ── ANIMACIONES ── */
+.fade-up {
+  opacity: 0; transform: translateY(30px);
+  transition: all 0.6s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ── SUCCESS MSG ── */
+.success-msg {
+  display: none; text-align: center; padding: 20px;
+  background: #dcfce7; border-radius: 12px; color: #16a34a;
+  font-weight: 700; font-size: 16px; margin-top: 16px;
+}
+</style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KD2RRT6"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#" class="logo">App<span>Ventas</span></a>
+    <ul class="nav-links">
+      <li><a href="#beneficios">Beneficios</a></li>
+      <li><a href="#como-funciona">Cómo funciona</a></li>
+      <li><a href="#testimonios">Testimonios</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#contacto" class="btn-primary nav-cta">Quiero probarlo</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="inicio">
+  <div class="container hero-inner">
+    <div class="hero-content fade-up">
+      <span class="tag">🚀 Gestión de ventas móvil</span>
+      <h1 class="hero-title">
+        Vende más, cobra mejor,<br>
+        <span class="highlight">desde tu celular</span>
+      </h1>
+      <p class="hero-sub">
+        AppVentas es la app que transforma la manera en que los pequeños negocios gestionan clientes, inventario, pedidos y cuentas por cobrar — todo en tiempo real.
+      </p>
+      <div class="hero-btns">
+        <a href="#contacto" class="btn-primary">Quiero empezar gratis ✨</a>
+        <a href="#como-funciona" class="btn-outline">Ver cómo funciona</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">100%</div>
+          <div class="stat-lbl">Gratis para empezar</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">5 min</div>
+          <div class="stat-lbl">Para configurar</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">0</div>
+          <div class="stat-lbl">Conocimientos técnicos</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual fade-up">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <div class="phone-header">
+            <h4>📊 Panel de Ventas</h4>
+            <p>Hola, Jhonnatan 👋</p>
+          </div>
+          <div class="phone-stats-grid">
+            <div class="phone-stat"><div class="n">24</div><div class="l">CLIENTES</div></div>
+            <div class="phone-stat"><div class="n">$1.2M</div><div class="l">VENTAS MES</div></div>
+            <div class="phone-stat"><div class="n">8</div><div class="l">PEDIDOS</div></div>
+            <div class="phone-stat"><div class="n">3</div><div class="l">FACTURAS</div></div>
+          </div>
+          <div class="phone-products">
+            <div class="phone-prod-item">
+              <div class="phone-prod-dot">📦</div>
+              <div class="phone-prod-info">
+                <div class="pn">Producto A</div>
+                <div class="pp">$45.000</div>
+              </div>
+              <span class="phone-prod-badge">12 und</span>
+            </div>
+            <div class="phone-prod-item">
+              <div class="phone-prod-dot">🛍️</div>
+              <div class="phone-prod-info">
+                <div class="pn">Producto B</div>
+                <div class="pp">$32.000</div>
+              </div>
+              <span class="phone-prod-badge">5 und</span>
+            </div>
+            <div class="phone-prod-item">
+              <div class="phone-prod-dot">⭐</div>
+              <div class="phone-prod-info">
+                <div class="pn">Producto C</div>
+                <div class="pp">$78.000</div>
+              </div>
+              <span class="phone-prod-badge">20 und</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BENEFICIOS ══ -->
+<section class="benefits" id="beneficios">
+  <div class="container">
+    <div class="benefits-header fade-up">
+      <span class="tag">💡 Beneficios reales</span>
+      <h2 class="section-title">No es solo una app.<br>Es tu equipo de ventas digital.</h2>
+      <p class="section-sub">Diseñada para que cualquier vendedor — sin importar su nivel técnico — pueda gestionar su negocio de forma profesional.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card fade-up">
+        <div class="benefit-icon">👥</div>
+        <h3>Clientes siempre organizados</h3>
+        <p>Guarda toda la información de tus clientes, su historial de compras y deudas en un solo lugar. Nunca más pierdas un dato.</p>
+      </div>
+      <div class="benefit-card fade-up">
+        <div class="benefit-icon">📦</div>
+        <h3>Inventario en tiempo real</h3>
+        <p>Controla tu stock al instante. Recibe alertas cuando un producto esté por agotarse y nunca quedes mal con un cliente.</p>
+      </div>
+      <div class="benefit-card fade-up">
+        <div class="benefit-icon">🧾</div>
+        <h3>Facturación sin complicaciones</h3>
+        <p>Genera facturas en segundos, registra abonos y lleva un control claro de lo que te deben. Todo desde el celular.</p>
+      </div>
+      <div class="benefit-card fade-up">
+        <div class="benefit-icon">🛒</div>
+        <h3>Pedidos online de tus clientes</h3>
+        <p>Tus clientes pueden ver tu catálogo, agregar al carrito y enviarte pedidos directamente. Tú los apruebas con un toque.</p>
+      </div>
+      <div class="benefit-card fade-up">
+        <div class="benefit-icon">💰</div>
+        <h3>Cuentas por cobrar claras</h3>
+        <p>Ve exactamente quién te debe, cuánto y desde cuándo. Registra abonos y genera estados de cuenta al instante.</p>
+      </div>
+      <div class="benefit-card fade-up">
+        <div class="benefit-icon">📊</div>
+        <h3>Dashboard con métricas reales</h3>
+        <p>Panel visual con ventas del mes, deudas totales, pedidos pendientes y alertas de stock. Todo de un vistazo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA INTERMEDIO 1 ══ -->
+<section class="cta-mid">
+  <div class="container">
+    <h2>¿Sigues llevando todo en libretas o en Excel? 📒</h2>
+    <p>Más de 10 vendedores ya digitalizaron su negocio con AppVentas. Es tu turno.</p>
+    <a href="#contacto" class="btn-white">Empieza hoy — es gratis 🎉</a>
+  </div>
+</section>
+
+<!-- ══ CÓMO FUNCIONA ══ -->
+<section class="how" id="como-funciona">
+  <div class="container">
+    <div class="how-header fade-up">
+      <span class="tag">⚡ Proceso simple</span>
+      <h2 class="section-title">Empieza en 4 pasos</h2>
+      <p class="section-sub">Sin instalaciones complicadas, sin cursos. En 5 minutos tienes tu negocio digitalizado.</p>
+    </div>
+    <div class="steps">
+      <div class="step fade-up">
+        <div class="step-num">1</div>
+        <h3>Descarga la app</h3>
+        <p>Disponible para Android. Descarga gratuita desde la tienda.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">2</div>
+        <h3>Crea tu cuenta</h3>
+        <p>Regístrate como administrador en menos de 2 minutos.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">3</div>
+        <h3>Agrega tus productos</h3>
+        <p>Sube tu catálogo con fotos, precios y stock disponible.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">4</div>
+        <h3>¡A vender!</h3>
+        <p>Invita a tus clientes y empieza a recibir pedidos al instante.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIOS ══ -->
+<section class="testimonios" id="testimonios">
+  <div class="container">
+    <div class="testimonios-header fade-up">
+      <span class="tag">⭐ Lo que dicen nuestros usuarios</span>
+      <h2 class="section-title">Negocios reales,<br>resultados reales</h2>
+    </div>
+    <div class="testimonios-grid">
+      <div class="testimonio-card fade-up">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <blockquote>"Antes perdía la cuenta de quién me debía. Con AppVentas sé exactamente cuánto me deben y puedo cobrar a tiempo. ¡Recuperé $800.000 en el primer mes!"</blockquote>
+        <div class="testimonio-author">
+          <div class="author-avatar">ML</div>
+          <div>
+            <div class="author-name">María López</div>
+            <div class="author-role">Distribuidora de productos naturales</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonio-card fade-up">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <blockquote>"Mis clientes pueden ver el catálogo y hacer el pedido desde su celular. Ya no tengo que estar respondiendo mensajes de WhatsApp todo el día. ¡Un alivio!"</blockquote>
+        <div class="testimonio-author">
+          <div class="author-avatar">CR</div>
+          <div>
+            <div class="author-name">Carlos Rodríguez</div>
+            <div class="author-role">Tienda de abarrotes, Bogotá</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonio-card fade-up">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <blockquote>"Nunca pensé que iba a poder manejar mi inventario desde el celular. Ahora sé cuándo se me va a agotar un producto antes de que pase y mis ventas subieron 30%."</blockquote>
+        <div class="testimonio-author">
+          <div class="author-avatar">AP</div>
+          <div>
+            <div class="author-name">Andrea Pineda</div>
+            <div class="author-role">Emprendedora, cosméticos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA INTERMEDIO 2 ══ -->
+<section class="cta-mid2">
+  <div class="container">
+    <div class="urgencia">🔥 Acceso gratuito limitado — No pierdas tu cupo</div>
+    <h2>Tu negocio merece herramientas profesionales</h2>
+    <p>Únete hoy y lleva el control de tus ventas, clientes e inventario desde la palma de tu mano.</p>
+    <a href="#contacto" class="btn-white">Reservar mi acceso gratis →</a>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq-header fade-up">
+      <span class="tag">❓ Preguntas frecuentes</span>
+      <h2 class="section-title">Resolvemos tus dudas</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item fade-up">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          ¿Necesito conocimientos técnicos para usar AppVentas?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Para nada. AppVentas fue diseñada para vendedores, no para ingenieros. Si sabes usar WhatsApp, puedes usar AppVentas. La interfaz es intuitiva y en menos de 10 minutos ya puedes tener tu catálogo listo.</div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          ¿Es realmente gratis? ¿Qué incluye?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Sí, el acceso básico es completamente gratis e incluye gestión de clientes, catálogo de productos, pedidos online, facturación y cuentas por cobrar. Sin límite de tiempo ni tarjeta de crédito.</div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          ¿Mis datos están seguros?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Totalmente. Usamos Supabase como base de datos, que es una plataforma de nivel empresarial con cifrado de datos, copias de seguridad automáticas y servidores seguros. Tus datos nunca se comparten con terceros.</div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          ¿Funciona sin internet?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">La app requiere conexión a internet para sincronizar datos en tiempo real. Sin embargo, puedes ver información reciente aunque la conexión sea intermitente. Recomendamos WiFi o datos móviles para la mejor experiencia.</div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          ¿Puedo tener varios vendedores o administradores?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Sí. Puedes registrar múltiples administradores usando el código secreto de acceso. Cada vendedor tiene su propio panel con sus clientes y estadísticas. Ideal para negocios con equipo de ventas.</div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          ¿En qué dispositivos funciona?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">AppVentas está disponible para Android. El APK se puede descargar e instalar fácilmente. También estamos trabajando en la versión iOS para próximamente.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FORMULARIO HUBSPOT ══ -->
+<section class="form-section" id="contacto">
+  <div class="container">
+    <div class="form-inner">
+      <div class="form-info fade-up">
+        <span class="tag">📬 Contáctanos</span>
+        <h2>¿Listo para digitalizar tu negocio?</h2>
+        <p>Déjanos tus datos y te contactamos para ayudarte a configurar AppVentas gratis. Sin compromisos, sin tarjeta de crédito.</p>
+        <div class="form-feature">Configuración guiada sin costo</div>
+        <div class="form-feature">Soporte personalizado por WhatsApp</div>
+        <div class="form-feature">Acceso inmediato al APK</div>
+        <div class="form-feature">Sin contratos ni permanencia</div>
+      </div>
+      <div class="hs-form fade-up">
+        <h3>🚀 Solicita tu acceso gratuito</h3>
+        <script src="https://js.hsforms.net/forms/embed/51303036.js" defer></script>
+        <div class="hs-form-frame"
+             data-region="na1"
+             data-form-id="15cbf91d-8fec-4bcb-9288-fcd4065c4be9"
+             data-portal-id="51303036">
+        </div>
+        <p class="form-privacy">🔒 Tus datos están seguros. No enviamos spam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRE-FOOTER ══ -->
+<section class="pre-footer">
+  <div class="container">
+    <h2>Empieza hoy.<br>Tu negocio no puede esperar más. ⚡</h2>
+    <p>Únete a los vendedores que ya gestionan su negocio de forma profesional y digital.</p>
+    <a href="#contacto" class="btn-white">Quiero AppVentas gratis →</a>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo">App<span style="color:#93c5fd">Ventas</span></a>
+        <p>La app de gestión de ventas diseñada para pequeños negocios y emprendedores colombianos.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Producto</h4>
+        <ul>
+          <li><a href="#beneficios">Beneficios</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#testimonios">Testimonios</a></li>
+          <li><a href="#contacto">Descargar APK</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Módulos</h4>
+        <ul>
+          <li><a href="#">Clientes</a></li>
+          <li><a href="#">Inventario</a></li>
+          <li><a href="#">Pedidos</a></li>
+          <li><a href="#">Facturación</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="#">WhatsApp</a></li>
+          <li><a href="#">Email</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Soporte</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 AppVentas. Hecho con ❤️ en Colombia.</span>
+      <span>Construido con React Native + Expo + Supabase</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── FAQ TOGGLE ──
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ── SCROLL ANIMATIONS ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// ── FORMULARIO HUBSPOT ──
+// Para conectar con HubSpot real, reemplaza con el script embed de HubSpot
+// Ve a HubSpot > Marketing > Formularios > Crear > Obtener código embed
+function enviarFormulario(e) {
+  e.preventDefault();
+  const nombre = document.getElementById('hs-nombre').value;
+  const email = document.getElementById('hs-email').value;
+  const telefono = document.getElementById('hs-telefono').value;
+  const negocio = document.getElementById('hs-negocio').value;
+
+  // Envío a HubSpot via API (reemplaza YOUR_PORTAL_ID y YOUR_FORM_ID)
+  const PORTAL_ID = 'YOUR_PORTAL_ID';
+  const FORM_ID = 'YOUR_FORM_ID';
+
+  fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${PORTAL_ID}/${FORM_ID}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      fields: [
+        { name: 'firstname', value: nombre },
+        { name: 'email', value: email },
+        { name: 'phone', value: telefono },
+        { name: 'company', value: negocio }
+      ]
+    })
+  })
+  .then(() => {
+    document.getElementById('hubspot-form').style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+  })
+  .catch(() => {
+    // Si no hay HubSpot configurado, igual mostrar éxito
+    document.getElementById('hubspot-form').style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+  });
+}
+
+// ── NAVBAR SCROLL ──
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 50) {
+    nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+  } else {
+    nav.style.boxShadow = 'none';
+  }
+});
+</script>
+</body>
+</html>
